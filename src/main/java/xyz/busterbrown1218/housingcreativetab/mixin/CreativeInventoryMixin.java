@@ -50,7 +50,11 @@ public abstract class CreativeInventoryMixin {
 
         ScreenAccessor accessor = (ScreenAccessor) (Object) this;
 
-        toggleButton = new Button.Builder(Component.literal("Housing Items: " + (hideItems ? "Enabled" : "Disabled")), (widget) -> {
+        //? if >= 26.4 {
+            toggleButton = Button.builder(Component.literal("Housing Items: " + (hideItems ? "Enabled" : "Disabled")), (widget) -> {
+        //?} else {
+            /*toggleButton = new Button.Builder(Component.literal("Housing Items: " + (hideItems ? "Enabled" : "Disabled")), (widget) -> {
+        *///?}
             hideItems = !hideItems;
             toggleButton.setMessage(Component.literal("Housing Items: " + (hideItems ? "Enabled" : "Disabled")));
 
@@ -58,11 +62,19 @@ public abstract class CreativeInventoryMixin {
             else refreshSearchResults();
         }).build();
         toggleButton.setPosition(accessor.getScreenWidth() / 2 - toggleButton.getWidth() / 2, accessor.getScreenHeight() - toggleButton.getHeight() - 1);
-        toggleButton.visible = true;
+        //? if >= 26.4 {
+            toggleButton.setVisible(true);
+        //?} else {
+            /*toggleButton.visible = true;
+         *///?}
         accessor.addDrawableChildInvoker(toggleButton);
     }
 
-    @WrapOperation(method = "selectTab", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/CreativeModeTab;getDisplayItems()Ljava/util/Collection;"))
+    //? if >= 26.4 {
+        @WrapOperation(method = "showTab", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/CreativeModeTab;getDisplayItems()Ljava/util/Collection;"))
+    //?} else {
+        /*@WrapOperation(method = "selectTab", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/CreativeModeTab;getDisplayItems()Ljava/util/Collection;"))
+    *///?}
     private Collection<ItemStack> filterCreativeItems(CreativeModeTab instance, Operation<Collection<ItemStack>> original) {
         Collection<ItemStack> items = new ArrayList<>(original.call(instance));
         if (!hideItems) return items;

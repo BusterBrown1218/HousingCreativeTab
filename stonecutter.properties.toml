@@ -1,10 +1,10 @@
 mod.id = "housingcreativetab"
 mod.name = "HousingCreativeTab"
 mod.group = "xyz.busterbrown1218.xyz"
-mod.version = "1.1.4"
+mod.version = "1.1.5"
 
-deps.fabric_loader = "0.19.5"
-loomx.loom_version = "1.17-SNAPSHOT"
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 ["1.21.11"]
 mod.mc_compat = "1.21.11"
@@ -23,3 +23,9 @@ mod.mc_compat = "~26.3"
 mod.mc_releases = ["26.3"]
 
 deps.fabric_api = "0.160.7+26.3"
+
+["26.4.x"]
+mod.mc_compat = "~26.4"
+mod.mc_releases = ["26.4"]
+
+deps.fabric_api = "0.169.2+26.4"
